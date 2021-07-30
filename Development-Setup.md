@@ -67,20 +67,26 @@ logs/*
 
 * Some files and folders are deleted or updated during installation - we should assume those files are not changed or deleted, however, they should still be in version control. If we do not do that, pushing to remote will mistakingly delete those files or directories. Therefore we should tell git to assume those files not changed
 
-`git update-index --assume-unchanged config.inc.php` > content is generated during installation, file must exist. Note to reset to clean install state , empty the contents of the file.
+`git update-index --add --assume-unchanged config.inc.php` > content is generated during installation, file must exist.empty content to reset.
 
-`git update-index --assume-unchanged htaccess.txt` > file is deleted during installation and replaced with .htaccess, file must exist.
+`git update-index --add --assume-unchanged htaccess.txt` > file is deleted during installation and replaced with .htaccess, file must exist.
 
-`git update-index --assume-unchanged /install` > the whole install directory is deleted when installation is complete.
+`git update-index --add --assume-unchanged /install` > the whole install directory is deleted when installation is complete. Note: canno
 
-`git update-index --assume-unchanged /modules/*/manifest.xml` > every module has a manifest.xml file which gets deleted when installation is complete.
-`git update-index --assume-unchanged /modules/HelpDesk/language/en_us.lang.php` >
-`git update-index --assume-unchanged /modules/HelpDesk/it_it.lang.php` >
-`git update-index --assume-unchanged /cache/vtlib/HTML/README.txt` > deleted when installation is complete.
+`git update-index --add --assume-unchanged /modules/*/manifest.xml` > every module has a manifest.xml file which gets deleted when installation is complete.
 
-`git update-index --assume-unchanged /hash_version.txt` > deleted when installation is complete.
+`git update-index --add --assume-unchanged /modules/HelpDesk/language/en_us.lang.php` >
 
-`git update-index --assume-unchanged /install.php` > deleted when installation is complete.
+`git update-index --add --assume-unchanged /modules/HelpDesk/it_it.lang.php` >
+
+`git update-index --add --assume-unchanged /cache/vtlib/HTML/README.txt` > deleted when installation is complete.
+
+`git update-index --add --assume-unchanged /hash_version.txt` > deleted when installation is complete.
+
+`git update-index --add --assume-unchanged /install.php` > deleted when installation is complete.
+
+To verify the list 
+`git ls-files -v | grep '^[[:lower:]]'`
 
 # Restoring to pre-install clean state. 
 1. We should delete the same files/folders ignored in our .gitignore. Those are:
