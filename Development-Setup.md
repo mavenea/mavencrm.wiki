@@ -71,7 +71,7 @@ logs/*
 
 `git update-index --add --assume-unchanged htaccess.txt` > file is deleted during installation and replaced with .htaccess, file must exist.
 
-`git update-index --add --assume-unchanged /install` > the whole install directory is deleted when installation is complete. Note: canno
+`git update-index --add --assume-unchanged /install` > the whole install directory is deleted when installation is complete. Note: when using this cannot push changes to the install module. revert with `git update-index --no-assume-unchanged /install`
 
 `git update-index --add --assume-unchanged /modules/*/manifest.xml` > every module has a manifest.xml file which gets deleted when installation is complete.
 
