@@ -56,7 +56,8 @@ logs/*
 # root .htaccess is generated during installation from htaccess.txt file
 /.htaccess
 
-# #composer modules only on root - assumes to run composer update to generate the vendor directory###
+##composer modules only on root - assumes to run composer update to generate the vendor directory#
+##Note: this will delete vendor directory on next push to remote
 /vendor/
 
 # Smart compilation folder files - generated automatially during operation
