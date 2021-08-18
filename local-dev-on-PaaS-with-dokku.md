@@ -9,7 +9,7 @@ git clone https://github.com/dokku/dokku.git
 vagrant up
 ```
 2. ssh to the running machine. you can use `vagrant ssh`
-> service forwarding is running on the maching on port 2222 which is forwarded to the dokku virtual machine ssh server listening on port 22. the service is listening only on loopback interface, so this means that dokku cannot be accessed from any other machine using ssh. If we want to ssh from a different machine the virtualbox port forwarding rules need to be changed and allow this.
+> service forwarding is running on the maching on port 2222 which is forwarded to the dokku virtual machine ssh server listening on port 22. the service is listening only on loopback interface, so this means that dokku cannot be accessed from any other machine using ssh. If we want to ssh from a different machine the virtualbox port forwarding rules need to be changed and allow this. To do this remove the loopback IP Address from Host Network Manager of the VirtualBox NAT adapter port forwarding rules for the dokku virtual machine.
 
 
 1. get the private_key created during installation and add it to ssh-agent or use it directly when ssh to the machine. Note: the machine public key usually at `~/.ssh/id_rsa.pub` should already be copied to the machine if file exists, however, in my case this did not happen for some reason.
