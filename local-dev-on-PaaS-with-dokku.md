@@ -8,22 +8,19 @@
 git clone https://github.com/dokku/dokku.git
 vagrant up
 ```
-2. point ssh to connect to the local running ssh service listening on port 22 which is forwarded to the dokku virtual machine ssh server listening on port 2222.
+2. ssh to the running machine. you can use `vagrant ssh`
+> service forwarding is running on the maching on port 2222 which is forwarded to the dokku virtual machine ssh server listening on port 22. the service is listening only on loopback interface, so this means that dokku cannot be accessed from any other machine using ssh. If we want to ssh from a different machine the virtualbox port forwarding rules need to be changed and allow this.
 
->either add in etc/hosts or create ~/.ssh/config file as below
-```
-Host dokku.me
-    Port 22
-```
-3. get the private_key created during installation and add it to ssh-agent or use it directly when ssh to the machine
+
+1. get the private_key created during installation and add it to ssh-agent or use it directly when ssh to the machine. Note: the machine public key usually at `~/.ssh/id_rsa.pub` should already be copied to the machine if file exists, however, in my case this did not happen for some reason.
 ```
 vagrant ssh-config dokku
 ```
 >`IdentityFile` is the path to the automatically generated private key which is already installed on the dokku virtual machine under `~/.ssh/authorized_keys`. 
-We can use the private key to connect to the host by either adding to the local ssh-agent (recommended) using `ssh-add /path/to/identity/file` or by providing the path to the private key with `ssh` command.
+We can use the generated private key to connect to the host by either adding to the local `ssh-agent` (recommended) using `ssh-add /path/to/identity/file` or by providing the path to the private key with `ssh` command. You can also copy the key to the ~/.ssh directory and use `ssh-add` with no arguments - it automatically adds all keys in ~/.ssh to the keystore. I prefer to use a single set of keys rather than manage different service keys, so I use my own public/private key pairs for each machine I use.
 `User` is the user to use for ssh. The user name is `vagrant` in this case.
 
-4. ssh to the host `ssh -i /path/to/identity/file/ vagrant@dokku.me` or if you added the `IdentityFile` to `ssh-agent` then just simply `ssh vagrant@dokku.me`. The same key is also automatically added to `dokku:ssh-keys` to enable ssh remote git push.
+2. ssh to the host `ssh -i /path/to/identity/file/ vagrant@dokku.me` or if you added the `IdentityFile` to `ssh-agent` then just simply `ssh vagrant@dokku.me`. The same key is also automatically added to `dokku:ssh-keys` to enable ssh remote git push.
 
 >verify ssh-keys are added to `dokku` using
 ```
@@ -39,6 +36,6 @@ dokku domains:report --global
        Domains global vhosts:         dokku.me
 ```
 >if not `dokku domains:set-global dokku.me`
-
->virtualbox dokku machine configured a new host NAT network with IP `10.0.0.1/24`. `dokku.me` host IP is `10.0.0.2` along with all subdomains (i.e. yourapp.dokku.me). Verify by `ping dokku.me` from the host.
+>notice you can ping the dokku host using `ping dokku.dokku.me`
+>virtualbox dokku machine configured a new host NAT network with IP `10.0.0.1/24`. `dokku.dokku.me` host IP is `10.0.0.2` along with all subdomains (i.e. yourapp.dokku.me). Verify by `ping dokku.me` from the host.
 >more details https://github.com/dokku/dokku/blob/master/docs/getting-started/install/vagrant.md
