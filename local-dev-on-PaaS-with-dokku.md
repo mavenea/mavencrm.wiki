@@ -43,7 +43,8 @@ dokku domains:report --global
        Domains global vhosts:         dokku.me
 ```
 >if not `dokku domains:set-global dokku.me`
->notice you can ping the dokku host using `ping dokku.dokku.me`
+>Tip: the domain `dokku.me` is actually internet resolvable domain name! It is a sneaky turnkey solution for getting your local machine up and running in no time without having to mess with hosts file. In fact it maps any host (that is, *) to `10.0.0.2` which is usually the host `dokku` built when using `vagrant up` command :) the local port forwarding rule takes care of the rest!
+>notice you can ping the dokku host using `ping dokku.dokku.me` or `ping dokku.me`.
 >virtualbox dokku machine configured a new host NAT network with IP `10.0.0.1/24`. `dokku.dokku.me` host IP is `10.0.0.2` along with all subdomains (i.e. yourapp.dokku.me). Verify by `ping dokku.me` from the host.
 >more details https://github.com/dokku/dokku/blob/master/docs/getting-started/install/vagrant.md
 
