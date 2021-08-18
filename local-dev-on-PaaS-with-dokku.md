@@ -26,6 +26,13 @@ We can use the generated private key to connect to the host by either adding to 
 ```
 dokku ssh-keys:list
 ```
+>other way of connecting from the local machine is using `vagrant ssh` from the same folder.
+>if need to copy another ssh public key, login using `vagrant ssh` and then copy the new public key to `~/.ssh/authorized_keys` then run
+```
+# usually your key is already available under the current user's `~/.ssh/authorized_keys` file
+# the name admin is significant check dokku docs
+cat ~/.ssh/authorized_keys | sudo dokku ssh-keys:add admin
+```
 
 5. enable global vhosts and domain. During installation domain is already configured to `dokku.me`. 
 >Verify domain is configured
