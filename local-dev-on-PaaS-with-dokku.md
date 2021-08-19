@@ -132,7 +132,7 @@ dokku storage:mount mavencrm /var/lib/dokku/data/storage/mavencrm/web:/app/web
 #restart the app
 dokku ps:restart mavencrm
 ```
-## cron setup. 
+## cron setup
 
 >dokku `app.json` entry to create a cron schedule looks like the below
 
