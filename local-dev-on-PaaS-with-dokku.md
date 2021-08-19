@@ -120,6 +120,8 @@ we going to mount the local source directory to a mountpoint in the dokku box. T
 config.vm.synced_folder ".", "/vagrant", disabled: true
 # herokouish buildpacks are used for the app therefore the uid and gid
 config.vm.synced_folder "/path/to/source/files/mavencrm", "/mavencrm", mount_options: ["uid=32767", "gid=32767"]
+#add postfix to apt-get install command to enable cron email 
+postfix
 #then
 vagrant up
 ```
@@ -130,3 +132,18 @@ dokku storage:mount mavencrm /var/lib/dokku/data/storage/mavencrm/web:/app/web
 #restart the app
 dokku ps:restart mavencrm
 ```
+## cron setup. 
+
+>dokku `app.json` entry to create a cron schedule looks like the below
+
+```
+  "cron": [
+    {
+      "command": "$SHELL web/cron/RunCron.sh >/dev/null 2>&1",
+      "schedule": "*/5 * * * *"
+    }
+  ],
+```
+>install postfix in Vagrantfile `apt-get install` in order for cron to send mail notification of errors otherwise you would get “(CRON) info (No MTA installed, discarding output)” error from the syslog. `grep CRON /var/log/syslog` to see the log for troubleshooting. 
+
+>`cat /var/mail/root` to view the mail received from cron - stating errors if a cronjob fails to work
