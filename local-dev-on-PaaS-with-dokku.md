@@ -53,8 +53,8 @@ dokku domains:report --global
 
 >more details https://github.com/dokku/dokku/blob/master/docs/getting-started/install/vagrant.md
 
-# app deployment
-now that dokku is up and running, we shall create the application and configure it
+# app deployment (heroku/dokku/etc.) PaaS
+now that dokku is up and running, we shall create the application and configure it. The steps should be generally similar if using heroku.
 
 1. 
 ```
@@ -67,6 +67,7 @@ dokku domains:clear mavencrm
 # enable vhosts support
 dokku domains:add mavencrm dokku.me
 dokku domains:enable mavencrm
+dokku domains:clear mavencrm
 
 ```
 2. create the mysql service and link it
@@ -76,6 +77,11 @@ sudo dokku plugin:install https://github.com/dokku/dokku-mysql.git mysql
 dokku mysql:create mavencrm-db
 # link mysql service
 dokku mysql:link mavencrm-db mavencrm
+
+# dev-only use apt-packages plugin to inject xdebug into the environment
+# on dokku 0.18.x+
+sudo dokku plugin:install https://github.com/dokku-community/dokku-apt apt
+# apt-packages file on the root `web` directory include `php-xdebug` which will be injected on deploy.
 ```
 3. specify buildpack to use ubuntu 20 base os instead of the default Ubuntu 18 base OS
 ```
@@ -87,7 +93,7 @@ dokku buildpacks:set-property mavencrm stack gliderlabs/herokuish:latest-20
 # the remote username *must* be dokku or pushes will fail
 cd mavencrm
 git remote add dokku-remote dokku@dokku.me:mavencrm
-# push to the remote branch
+# push to the remote branch called master - default branch in dokku/heroku
 git push dokku-remote dev:master
 -----> Cleaning up...
 -----> Building mavencrm from gliderlabs/herokuish:latest-20
@@ -104,8 +110,10 @@ remote:        - php (7.4.22)
 
 # mounting source code files
 
-we going to mount the local source directory to a mountpoint in the dokku box. This solution will later enable us to create multi container solution.
-Vagrantfile changes would be
+we going to mount the local source directory to a mountpoint in the dokku box. This solution will later enable us to create a nice multi container solution.
+
+>default `Vagrantfile` of dokku require the following changes:
+
 ```
 # disable out of box /vagrant mountpoint
 # `vagrant halt` then we create a mount point owned by `vagrant` user by editing Vagrantfile and add
@@ -114,4 +122,11 @@ config.vm.synced_folder ".", "/vagrant", disabled: true
 config.vm.synced_folder "/path/to/source/files/mavencrm", "/mavencrm", mount_options: ["uid=32767", "gid=32767"]
 #then
 vagrant up
+```
+
+then we can do
+```
+dokku storage:mount mavencrm /var/lib/dokku/data/storage/mavencrm/web:/app/web
+#restart the app
+dokku ps:restart mavencrm
 ```
