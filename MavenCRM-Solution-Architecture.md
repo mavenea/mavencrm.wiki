@@ -1,0 +1,1 @@
+documenting the deployment and solution architecture of the solution. Assuming a deployment on a containerised solution (docker-swarm, Proc-applications,cloudfoundary, dokku, etc.)
