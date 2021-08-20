@@ -1,0 +1,1 @@
+Information about the changed to the Install module
