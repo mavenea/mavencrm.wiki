@@ -8,3 +8,5 @@ documenting list of identified bugs in here
 - when the installation loads it references a file `config.inc.php` which is an empty file at the start. If php is built with `opcache` which is the default now, the opcache will think the file is empty unless the file cache is invalidated or `opcache.validate_timestamps` is on and `opcache.revalidate_freq` is set to a value such as 2 seconds. https://www.php.net/manual/en/opcache.configuration.php#ini.opcache.validate-timestamps
 
 - Non-default mysql ports cannot be used. The default port is `3306`. If a database server is exposed on a different port, the installation will fail. This is fixed in MavenCRM fork.
+
+- Installation fails if it takes longer than 5 minutes. Internally it is a browser limitation, 5 minutes is the request timeout for Chrome and Mozilla browsers. The install uses a Form submit action which is the root cause of this issue. The new install module uses Ajax instead.
