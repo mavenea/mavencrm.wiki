@@ -9,6 +9,9 @@
 
 * during installation a lot of files are created. They are ignored from version control in order to avoid pushing those changes to remotes
 ```
+### Temp Files###
+**/_*
+
 # Installation renamed folder and created file
 /*install/
 /*install.php.txt
@@ -57,7 +60,7 @@ logs/*
 /.htaccess
 
 ##composer modules only on root - assumes to run composer update to generate the vendor directory#
-##Note: this will delete vendor directory on next push to remote
+##Note: this will delete vendor directory on next push to remote. You must run `composer install`
 /vendor/
 
 # Smart compilation folder files - generated automatially during operation
