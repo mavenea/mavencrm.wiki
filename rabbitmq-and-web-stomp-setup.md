@@ -28,7 +28,7 @@ another solution would be using a block such as
 ```
 set_by_lua_block $rabbitmq_ip { return os.execute("dokku rabbitmq:info rabbitmq --internal-ip") }
 ```
-this block added under the `/stomp` location will retrieve the ip address and store it in the var, then we can use the var as `proxy_pass` url.
+this [block](https://github.com/openresty/lua-nginx-module#set_by_lua_block) added under the `/stomp` location will retrieve the ip address and store it in the var, then we can use the var as `proxy_pass` url.
 
 the other option which is used in our confiruation is using a dokku env variable
 
