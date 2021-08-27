@@ -37,3 +37,34 @@ the other option which is used in our confiruation is using a dokku env variable
 dokku config:set mavencrm RABBITMQ_WS_IP=$(dokku rabbitmq:info rabbitmq --internal-ip)
 # nginx.conf.sigil will then use the variable
 {{ var "RABBITMQ_WS_IP" }}
+
+# NGINX as Reverse Proxy to RabbitMQ WebStomp Server
+NGINX can be easily configured as a reverse WebSocket proxy since version 1.3. WebSocket handshake is compatible with HTTP using Upgrade and Connection headers. As WebSocket connections are long running, NGINX will keep these connections open rather then closing them as idle.
+```
+RabbitMQ WebStomp plugin uses cowboy http / websocket server behind the scene. It no longer uses SockJS-Server. This means it supports WebSocket connections only which is now supported by most recent browsers.
+
+Set Upgrade and Connection headers explicitly for NGINX to handle a WebSocket connection.
+
+```
+location /stomp {
+    proxy_pass http://app;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+```
+Additionaly, such WebSocket proxy mechanism can be extended to have multiple backend servers for high availability and performance wth NGINX server acting as a load balancer between them.
+
+>By default NGINX closes the connection if no data is sent for 30 seconds. This timeout value can be changed wth proxy_read_timeout; alternatively, a WebSocket server should send ping messages periodically to reset the timer
+
+https://www.rabbitmq.com/web-stomp.html
+
+>WebSocket traffic compression is enabled by default
+`web_stomp.ws_opts.compress = true`
+
+>WebSocket connection inactivity timeout
+`web_stomp.ws_opts.idle_timeout = 60000` 60 seconds by default
+
+>`web_stomp.ws_opts.max_frame_size = 50000`
+
+check RabbitMQ docs
