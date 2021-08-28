@@ -34,7 +34,7 @@ the other option which is used in our confiruation is using a dokku env variable
 
 ```
 # set the var RABBITMQ_WS_IP
-dokku config:set mavencrm RABBITMQ_WS_IP=$(dokku rabbitmq:info rabbitmq --internal-ip)
+dokku config:set mavencrm RABBITMQ_WS_IP=$(dokku rabbitmq:info <rabbitmq servicename> --internal-ip)
 # nginx.conf.sigil will then use the variable
 {{ var "RABBITMQ_WS_IP" }}
 
