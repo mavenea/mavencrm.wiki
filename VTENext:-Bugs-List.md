@@ -9,4 +9,4 @@ documenting list of identified bugs in here
 
 - Non-default mysql ports cannot be used. The default port is `3306`. If a database server is exposed on a different port, the installation will fail. This is fixed in MavenCRM fork.
 
-- Installation fails if it takes longer than 5 minutes. Internally it is a browser limitation, 5 minutes is the request timeout for Chrome and Mozilla browsers. The install uses a Form submit action which is the root cause of this issue. The new install module uses Ajax instead.
+- Installation fails if it takes longer than 5 minutes. Internally it is a browser limitation, 5 minutes is the request timeout for Chrome and Mozilla browsers. The install uses a Form submit action which is the root cause of this issue. The new mavencrm install module uses Ajax instead.
