@@ -26,7 +26,7 @@ this is used as the `proxy_pass` url for the `/stomp` location.
 this way the ip address is obtained dynamically.
 another solution would be using a block such as
 ```
-set_by_lua_block $rabbitmq_ip { return os.execute("dokku rabbitmq:info rabbitmq --internal-ip") }
+set_by_lua_block $rabbitmq_ip { return os.execute("dokku rabbitmq:info <rabbitmq service name> --internal-ip") }
 ```
 this [block](https://github.com/openresty/lua-nginx-module#set_by_lua_block) added under the `/stomp` location will retrieve the ip address and store it in the var, then we can use the var as `proxy_pass` url.
 
