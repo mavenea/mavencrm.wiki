@@ -38,6 +38,7 @@ dokku config:set mavencrm RABBITMQ_WS_IP=$(dokku rabbitmq:info <rabbitmq service
 # nginx.conf.sigil will then use the variable
 {{ var "RABBITMQ_WS_IP" }}
 ```
+>Note: this need to be run on restart of the machine or change of rabbitmq containers.
 # NGINX as Reverse Proxy to RabbitMQ WebStomp Server
 NGINX can be easily configured as a reverse WebSocket proxy since version 1.3. WebSocket handshake is compatible with HTTP using Upgrade and Connection headers. As WebSocket connections are long running, NGINX will keep these connections open rather then closing them as idle.
 
