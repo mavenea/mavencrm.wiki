@@ -19,6 +19,9 @@ The new install module includes the following features:
 
 ![complete0](https://user-images.githubusercontent.com/24714766/132817165-d101a56d-5a3b-4045-9dcf-9c621fbbacd7.png)
 
-- The selected modules are installed
+- The selected modules are installed. If an error is encountered during installation, the error message will be provided. If this happens, please open an issue with the error details. To retry the installation again, follow the following steps
+1. empty the contents of config.inc.php
+2. delete _install_request.inc.php from the install directory
+3. restore the directory files.
 
 > Note: currently it is not possible to install `Processes` module without installing all other modules because of dependencies. There are other variations also, so this is experimental at the moment. Next release of the install module would automatically detect dependencies and install them.
