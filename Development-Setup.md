@@ -135,7 +135,7 @@ In addition the following files must also be assumed *unchanged*
 ```
 git update-index --add --assume-unchanged config.inc.php
 git update-index --add --assume-unchanged /modules/HelpDesk/language/en_us.lang.php
-git update-index --add --assume-unchanged /modules/HelpDesk/it_it.lang.php
+git update-index --add --assume-unchanged /modules/HelpDesk/language/it_it.lang.php
 ```
 To verify the list 
 `git ls-files -v | grep '^[[:lower:]]'`
