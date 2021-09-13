@@ -7,7 +7,11 @@ we need to use a custom docker image. the custom `Dockerfile` enables stomp and 
 use `docker build` to build the image then
 
 ```
-dokku rabbitmq:create lolipop -i MyCustomImage -I myTag
+docker build -t mavencrm/rabbitmq-stomp:3.8-management https://github.com/mavenea/dokku-rabbitmq.git
+```
+```
+dokku rabbitmq:create lolipop -i mavencrm/rabbitmq-stomp -I 3.8-management
+dokku rabbitmq:link rabbitmq $APP
 ```
 
 ```
