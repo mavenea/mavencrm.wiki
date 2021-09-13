@@ -152,6 +152,7 @@ dokku ps:restart mavencrm
     }
   ],
 ```
+> note: cron is now setup using `sleep`. this ensures that cron runs in its dedicated container. executable is `RunSleep.sh` defined in `Procfile` 
 >install postfix in Vagrantfile `apt-get install` in order for cron to send mail notification of errors otherwise you would get “(CRON) info (No MTA installed, discarding output)” error from the syslog. `grep CRON /var/log/syslog` to see the log for troubleshooting. 
 
 >`cat /var/mail/root` to view the mail received from cron - stating errors if a cronjob fails to work
