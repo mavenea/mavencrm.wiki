@@ -2,6 +2,13 @@
 
 * install dokku on the host or use vagrant for local dev. 
 
+the following plugins are useful and used by our configuration
+```
+docker-direct: dokku plugin to issue docker commands directly
+require dokku: plugin to setup all the requirement for your app on push
+apt: Inject deb packages into dokku based on files in project
+```
+
 >example for local dev.
 1. install dokku with vagrant. make sure that port 8080 and port 22 are free on the host.
 ```
@@ -83,10 +90,11 @@ dokku mysql:link mavencrm-db mavencrm
 sudo dokku plugin:install https://github.com/dokku-community/dokku-apt apt
 # apt-packages file on the root `web` directory include `php-xdebug` which will be injected on deploy.
 ```
-3. specify buildpack to use ubuntu 20 base os instead of the default Ubuntu 18 base OS
+3. specify os stack to use ubuntu 20 base os instead of the default Ubuntu 18 base OS
 ```
 dokku buildpacks:set-property mavencrm stack gliderlabs/herokuish:latest-20
 ```
+> buildpacks required are detected automatically, however, this is a multi-buildpack setup. File named `.buildpacks` exist on the root directory which is used to let heroku/dokku know which buildpacks to use.
 4. deploy the app
 ```
 # from your local machine mavencrm folder
@@ -147,3 +155,7 @@ dokku ps:restart mavencrm
 >install postfix in Vagrantfile `apt-get install` in order for cron to send mail notification of errors otherwise you would get “(CRON) info (No MTA installed, discarding output)” error from the syslog. `grep CRON /var/log/syslog` to see the log for troubleshooting. 
 
 >`cat /var/mail/root` to view the mail received from cron - stating errors if a cronjob fails to work
+
+
+# app.json
+
