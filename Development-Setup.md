@@ -68,7 +68,8 @@ logs/*
 
 ```
 
-* Some files and folders are deleted or updated during installation - we should assume those files are not changed or deleted, however, they should still be in version control. If we do not do that, pushing to remote will mistakingly delete those files or directories. Therefore we should tell git to assume those files not changed
+* Some files and folders are deleted or updated during installation - we should assume those files are not changed or deleted, however, they should still be in version control. If we do not do that, pushing to remote will mistakingly delete those files or directories. Therefore we should tell git to assume those files unchanged. 
+>Edit: see a better solution for all files section *ignoring all deleted files*
 
 `git update-index --add --assume-unchanged config.inc.php` > content is generated during installation, file must exist.empty content to reset.
 
@@ -123,3 +124,18 @@ To verify the list
 ```
 3. create /`htaccess.txt` file by coping content from /`.htaccess`
 4. empty the content of /`config.inc.php`
+
+# ignoring all deleted files
+during installation, a lot of files are deleted. If those files are committed to git , the next time you do a pull from the server or try a push it will delete those files. the solution is to ignore those *deleted* files but still have them in version control.
+after the installation is complete, the solution to that is to run the following command
+```
+for i in `git status | grep deleted | awk '{print $2}'`; do git update-index --assume-unchanged $i; done
+```
+In addition the following files must also be assumed *unchanged*
+```
+git update-index --add --assume-unchanged config.inc.php
+git update-index --add --assume-unchanged /modules/HelpDesk/language/en_us.lang.php
+git update-index --add --assume-unchanged /modules/HelpDesk/it_it.lang.php
+```
+To verify the list 
+`git ls-files -v | grep '^[[:lower:]]'`
