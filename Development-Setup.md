@@ -140,3 +140,16 @@ git update-index --add --assume-unchanged /modules/HelpDesk/language/it_it.lang.
 ```
 To verify the list 
 `git ls-files -v | grep '^[[:lower:]]'`
+
+
+# useful git stuff
+
+stashing is useful to clean the tree without commit unwanted/sensitive info and push to remotes. `VTEProperties.php` for example.
+when pushing to specific remotes , you can
+`stash apply <mystashref>` # will pop the stash but keep the stash intact
+`stash pop <mystashref>` # will pop the stash and remove the stash - dont do that unless you dont want the stash!
+
+https://mijingo.com/blog/saving-changes-with-git-stash
+
+removing all history of git
+https://stackoverflow.com/questions/13716658/how-to-delete-all-commit-history-in-github
