@@ -5,8 +5,11 @@
 the following plugins are useful and used by our configuration
 ```
 docker-direct: dokku plugin to issue docker commands directly
-require dokku: plugin to setup all the requirement for your app on push
+require: dokku plugin to setup all the requirement for your app on push
 apt: Inject deb packages into dokku based on files in project
+#set mode to dokku_dev as defined in app.json. default is `dokku`
+dokku require:mode dokku_dev
+
 ```
 
 >example for local dev.
