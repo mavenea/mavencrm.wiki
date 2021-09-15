@@ -4,9 +4,20 @@
 
 the following plugins are useful and used by our configuration
 ```
-docker-direct: dokku plugin to issue docker commands directly
-require: dokku plugin to setup all the requirement for your app on push
-apt: Inject deb packages into dokku based on files in project
+**docker-direct**: dokku plugin to issue docker commands directly
+dokku plugin:install https://github.com/josegonzalez/dokku-docker-direct.git docker-direct
+
+**require**: dokku plugin to setup all the requirement for your app on push
+dokku plugin:install https://github.com/crisward/dokku-require.git require
+
+# useful for development environment
+**nuke**: stop all running containers, then delete all containers and images
+dokku plugin:install https://github.com/josegonzalez/dokku-nuke.git nuke
+
+
+**apt**: Inject deb packages into dokku based on files in project
+sudo dokku plugin:install https://github.com/dokku-community/dokku-apt apt
+
 #set mode to dokku_dev as defined in app.json. default is `dokku`
 dokku require:mode dokku_dev
 
