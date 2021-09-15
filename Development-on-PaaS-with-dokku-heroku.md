@@ -89,7 +89,8 @@ dokku domains:clear mavencrm
 dokku domains:add mavencrm dokku.me
 dokku domains:enable mavencrm
 dokku domains:clear mavencrm
-
+# verify vhost
+dokku domains:report mavencrm
 ```
 2. create the mysql service and link it
 ```
