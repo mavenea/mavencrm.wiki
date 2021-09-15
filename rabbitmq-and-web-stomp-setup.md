@@ -13,16 +13,26 @@ docker build -t mavencrm/rabbitmq-stomp:3.8-management https://github.com/mavene
 dokku rabbitmq:create lolipop -i mavencrm/rabbitmq-stomp -I 3.8-management
 dokku rabbitmq:link rabbitmq $APP
 ```
+## create user for stomp
+```
+# enter rabbitmq and 
+
+rabbitmqctl add_user "userforstomp"
+Adding user "userforstomp" ...
+Password:
+or 
+rabbitmqctl add_user 'username' 'longpasswordhere'    
+# 
+rabbitmqctl list_vhosts --silent
+# https://www.rabbitmq.com/access-control.html
+rabbitmqctl set_permissions -p "virtualhost-name-here" "userforstomp" "permissions_here"
+#permissions can be ".*" ".*" ".*"
+Setting permissions for user "stomp" in vhost "virtualhost-name-here" ...
 
 ```
-# rabbitmqctl add_user "userforstomp"
-Adding user "userforstomp" ...
-Password:    
-# rabbitmqctl list_vhosts --silent
-# rabbitmqctl set_permissions -p "virtualhost-name-here" "userforstomp" "permissions_here"
-Setting permissions for user "stomp" in vhost "virtualhost-name-here" ...
-```
 >permissions should be restricted to the vhost and least permissions required.
+> we need to update `VTEProperties.php` with rabbitmq and stomp configuration details - host/user/password/vhost/etc.
+> we need to then update `VTEProperties.php` with username and password for both rabbitmq service (user/pass created automatically during install of service) and stomp (as defined above) - those passwords will automatically be encrypted by `VTEProperties.php`.
 
 ## setting up nginx.conf.sigil
 using a variable such as `RABBITMQ_WS_IP` with the command to retrieve the internal ip
