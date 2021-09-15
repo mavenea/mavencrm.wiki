@@ -154,6 +154,14 @@ dokku storage:mount mavencrm /var/lib/dokku/data/storage/mavencrm/web:/app/web
 #restart the app
 dokku ps:restart mavencrm
 ```
+## copying shared source code directories to VPS
+```
+#install rclone
+#use rclone copy
+rclone copy dropbox:code-server-files/mavencrm/web web --transfers 32 --progress --fast-list  --ignore-times --no-check-dest --no-check-certificate 
+```
+
+
 ## cron setup
 
 >dokku `app.json` entry to create a cron schedule looks like the below
