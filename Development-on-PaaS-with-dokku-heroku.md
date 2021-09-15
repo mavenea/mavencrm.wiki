@@ -156,9 +156,9 @@ dokku ps:restart mavencrm
 ```
 ## copying shared source code directories to VPS
 ```
-#install rclone
+#install rclone & configure using rclone config
 #use rclone copy
-rclone copy dropbox:code-server-files/mavencrm/web web --transfers 32 --progress --fast-list  --ignore-times --no-check-dest --no-check-certificate 
+rclone copy remote:yoursourcecodefiles/mavencrm/web web --transfers 32 --progress --fast-list  --ignore-times --no-check-dest --no-check-certificate 
 # gid & uid must be 32767:32767 - as mounted to herokuish will require ids to match /app/ 
 cd /var/lib/dokku/data/storage && sudo mv ~/mavencrm mavencrm && sudo chown -R 32767:32767 mavencrm
 # now we can either manually mount or use require plugin which will mount automatically based on `volumes` key in `app.json`
