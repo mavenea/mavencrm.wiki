@@ -9,6 +9,12 @@ dokku plugin:install https://github.com/josegonzalez/dokku-docker-direct.git doc
 
 **require**: dokku plugin to setup all the requirement for your app on push
 dokku plugin:install https://github.com/crisward/dokku-require.git require
+**memcached**
+sudo dokku plugin:install https://github.com/dokku/dokku-memcached.git memcached
+**rabbitmq**
+sudo dokku plugin:install https://github.com/dokku/dokku-rabbitmq.git rabbitmq
+**mysql**
+sudo dokku plugin:install https://github.com/dokku/dokku-mysql.git mysql
 
 # useful for development environment
 **nuke**: stop all running containers, then delete all containers and images
