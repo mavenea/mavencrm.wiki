@@ -191,6 +191,11 @@ cd /var/lib/dokku/data/storage && sudo mv ~/mavencrm mavencrm && sudo chown -R 3
 
 >`cat /var/mail/root` to view the mail received from cron - stating errors if a cronjob fails to work
 
+# storage using rclone
+
+```
+rclone copy remote:path folder --transfers 32 --progress --fast-list  --ignore-times --no-check-dest --no-check-certificate
+```
 
 # app.json
 
