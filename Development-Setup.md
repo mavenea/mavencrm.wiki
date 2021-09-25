@@ -137,6 +137,8 @@ git update-index --add --assume-unchanged config.inc.php
 git update-index --add --assume-unchanged include/utils/VTEProperties  # config and sensitive information may be here
 git update-index --add --assume-unchanged /modules/HelpDesk/language/en_us.lang.php
 git update-index --add --assume-unchanged /modules/HelpDesk/language/it_it.lang.php
+git update-index --add --assume-unchanged /cache/vtlib/HTML/README.txt
+git update-index --add --assume-unchanged htaccess.txt
 ```
 To verify the list 
 `git ls-files -v | grep '^[[:lower:]]'`
